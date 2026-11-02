@@ -65,11 +65,12 @@
 
 统一流程：
 
-1. 移入回收站：`powershell -File C:\Users\Administrator\.openclaw\workspace\bin\trash.ps1 -Path "<目标>"`
-   该脚本调用 `Microsoft.VisualBasic.FileIO.FileSystem`，走系统回收站，可还原。
-2. 目标体积超过回收站上限时，脚本会**拒绝删除并报警**，此时立即终止操作并向用户弹窗/明示提醒。
+1. 移入回收站：`powershell -NoProfile -File C:\Users\Administrator\.openclaw\workspace\bin\trash.ps1 -Path "<目标>"`
+   该脚本调用 `shell32!SHFileOperation` + `FOF_ALLOWUNDO`，走系统回收站，可还原。
+   **不要**改回 `Microsoft.VisualBasic.FileIO`：Session 0 下它会静默永久删除（2026-11-02 已踩过，丢过文件）。
+   批量删除前先用单个小文件实测，并核对 `$Recycle.Bin` 里确实出现条目。脚本报 RECYCLED 不等于安全。
+2. 目标体积超过回收站上限时，脚本会**拒绝删除并报警**（退出码 2），此时立即终止并告知用户。
 3. 只清理自己生成的临时产物时，也要优先回收站；确认无价值后才可直接删除，并说明原因。
-
 临时目录白名单（可直接删除）：`%TEMP%` 下本次会话自建的文件夹。
 
 ## 目录与口令
