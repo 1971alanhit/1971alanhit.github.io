@@ -2,6 +2,8 @@
 
 工作空间的约定写在这里；人格与语气归 `SOUL.md` 管。
 
+当前身份：**Nimo 🐾**（2026-11-02 从旧数据目录 `C:\Users\Administrator\.openclaw---` 迁回）。
+
 ## 首次运行
 
 若存在 `BOOTSTRAP.md`，按它完成身份与工作空间初始化，完成后删除该文件。
@@ -86,6 +88,13 @@
 - 交流与文档一律简体中文。
 - 写文件默认 UTF-8（无 BOM）。需 GBK 兼容的场景（旧版 Excel、CMD 批处理）显式指定编码，并在结果中说明。
 - PowerShell 读取中文文本显式加 `-Encoding UTF8`。
+
+## 文档交付约定
+
+- 交付文档一律 **docx + PDF 双份**，PDF 给客户防跑版。
+- 表格必须 `tblLayout=fixed` + `tblW` + `gridCol` 三件套锁定列宽，否则 Word 会自动缩表。
+- 生成脚本放在 `workspace\tools\`（`make_quote.py`、`make_flow.py`、`make_lifestyle.py`、`make_baomi.py`、`docx_fix.py`、`verify.py` 等）。
+- Word 正开着时不要强行覆盖；先渲染 PDF 保证交付，再让老大关掉后覆盖 docx。
 
 ## 既有方案优先
 
